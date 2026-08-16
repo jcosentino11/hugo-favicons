@@ -1,0 +1,13 @@
+baseURL = "http://localhost/"
+title = "congo example"
+
+[module]
+  [[module.imports]]
+    path = "github.com/jpanther/congo/v2"
+  [[module.imports]]
+    path = "github.com/jcosentino11/hugo-favicons"
+
+[params]
+  [params.favicons]
+    image = "images/test-photo.jpg"
+    zoom = 0.5

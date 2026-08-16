@@ -1,0 +1,13 @@
+{
+    "terminal.integrated.profiles.osx": {
+        "devboxCompatibleShell": {
+            "path": "/bin/zsh",
+            "args": []
+        }
+    },
+    "terminal.integrated.defaultProfile.osx": "devboxCompatibleShell",
+    // direnv now loads devbox's env; don't let the devbox extension double-shell terminals
+    "devbox.autoShellOnTerminal": false,
+    "vscode-just.justPath": ".devbox/nix/profile/default/bin/just",
+    "vscode-just.lspPath": ".devbox/nix/profile/default/bin/just-lsp"
+}

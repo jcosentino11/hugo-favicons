@@ -1,0 +1,9 @@
+.go/
+__pycache__/
+resources/
+public/
+.hugo_build.lock
+examples/*/resources/
+examples/*/public/
+examples/*/.hugo_build.lock
+examples/*/assets/jsconfig.json
