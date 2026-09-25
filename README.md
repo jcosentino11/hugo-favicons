@@ -1,8 +1,16 @@
 # hugo-favicons
 
-Generates favicon, tab icon, and apple-touch-icon from one source image at Hugo build time. Swap the image, everything regenerates. No CLI, no generated files to commit.
+Auto-generate favicons based on an image
 
-## Install
+*  `16x16` (circular, browser tab)
+*  `32x32` (circular, browser tab)
+* `180x180` apple-touch-icon (square, opaque)
+
+<br>
+<img width="502" height="90" alt="image" src="https://github.com/user-attachments/assets/59e9e063-afdb-45f3-aa12-e66f9840c1b7" />
+
+
+## Installation
 
 ```toml
 [module]
@@ -10,48 +18,39 @@ Generates favicon, tab icon, and apple-touch-icon from one source image at Hugo 
     path = "github.com/jcosentino11/hugo-favicons"
 
 [params.favicons]
-  image = "profile.jpg"
+  image = "profile.jpg"    # required
+  zoom  = 1.0              # optional: crop tighter than full frame
+  boost = false            # optional: contrast/saturation boost for photos
 ```
 
-```go-html-template
+### congo
+
+No extra setup needed
+
+### blowfish
+
+No extra setup needed
+
+### hugo-PaperMod
+
+`layouts/partials/extend_head.html`
+```
 {{ partial "favicons.html" . }}
 ```
 
-Add that line to your theme's `<head>` extension point:
+### hugo-coder
 
-| Theme | Where |
-|---|---|
-| [PaperMod](examples/papermod) | `layouts/_partials/extend_head.html` |
-| [hugo-coder](examples/coder) | `layouts/_partials/head/custom-icons.html` |
-| [hugo-theme-stack](examples/stack) | `layouts/_partials/head/custom.html` |
-| [Congo](examples/congo), [Blowfish](examples/blowfish) | auto-detected, no config needed |
-
-If your theme's hook is additive (PaperMod), you'll get duplicate `<link rel="icon">` tags — browsers prefer the more specific one, but override the theme's own icon partial for a single source of truth.
-
-## Config
-
-```toml
-[params.favicons]
-  image = "profile.jpg"  # required
-  zoom  = 0.5             # optional, default 1.0 — crop tighter than full frame
-  boost = true             # optional, default false — contrast/saturation boost for photos
+`layouts/_partials/head/custom-icons.html`
+```
+{{ partial "favicons.html" . }}
 ```
 
-Emits `16x16`/`32x32` (circular, browser tab) and `180x180` apple-touch-icon (square, opaque). No PWA/manifest icons — out of scope, see below.
+### hugo-theme-stack
 
-## Scope
-
-- **No PWA/manifest icons.** Those route through `site.webmanifest`, which varies per theme/site config too much for a module to safely generate.
-- **apple-touch-icon isn't circular.** iOS/Android apply their own mask; a circular icon inside their mask looks wrong.
-- **`zoom` defaults to `1.0`.** Never crops more than squaring to the shorter side, so it's never a surprise. Tune per-site once you see the output.
-
-## Testing
-
-```sh
-just test
+`layouts/_partials/head/custom.html`
 ```
-
-Builds every theme in `examples/` and pixel-checks the output (dimensions, real alpha, no flat/degenerate images).
+{{ partial "favicons.html" . }}
+```
 
 ## License
 
