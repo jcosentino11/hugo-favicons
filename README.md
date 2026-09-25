@@ -1,6 +1,6 @@
 # hugo-favicons
 
-Auto-generate favicons based on an image
+Auto-generate favicons from an image
 
 *  `16x16` (circular, browser tab)
 *  `32x32` (circular, browser tab)
