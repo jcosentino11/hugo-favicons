@@ -2,8 +2,7 @@
 
 Auto-generate favicons from an image
 
-*  `16x16` (circular, browser tab)
-*  `32x32` (circular, browser tab)
+*  `16x16` and `32x32` browser tab icons
 * `180x180` apple-touch-icon (square, opaque)
 * `192x192` and `512x512` Android icons, linked from a web manifest
 
@@ -13,16 +12,16 @@ Auto-generate favicons from an image
 
 ## Installation
 
+Requires Hugo 0.146 or later.
+
 ```toml
 [module]
   [[module.imports]]
     path = "github.com/jcosentino11/hugo-favicons"
 
 [params.favicons]
-  image = "profile.jpg"    # required
-  zoom  = 1.0              # optional: crop tighter than full frame
-  boost = false            # optional: contrast/saturation boost for photos
-  manifest = true          # optional: false to keep your theme's web manifest
+  image = "profile.jpg"   # in assets/
+  shape = "circle"        # or "square"
 ```
 
 ### congo

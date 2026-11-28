@@ -10,3 +10,4 @@ title = "stack example"
 [params]
   [params.favicons]
     image = "images/test-photo.jpg"
+    shape = "square"
