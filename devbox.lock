@@ -132,56 +132,6 @@
           "store_path": "/nix/store/19zknr5zqcmaphi0pgf5f978amhkn3an-just-lsp-0.6.1"
         }
       }
-    },
-    "python313Packages.pillow@latest": {
-      "last_modified": "2026-08-01T16:34:20Z",
-      "resolved": "github:NixOS/nixpkgs/a5cbcfe954791221bfffe2307f7d1a1bf61a871e#python313Packages.pillow",
-      "source": "devbox-search",
-      "version": "12.3.0",
-      "systems": {
-        "aarch64-darwin": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/mrg4f7izb9i611f6s3kinq6bdjh8lzac-python3.13-pillow-12.3.0",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/x8wy83bjmj9fafw0b299ygjxj3ybv38w-python3.13-pillow-12.3.0-dist"
-            }
-          ],
-          "store_path": "/nix/store/mrg4f7izb9i611f6s3kinq6bdjh8lzac-python3.13-pillow-12.3.0"
-        },
-        "aarch64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/9v4a2z6yag6rvx436w77ic404smiq6hc-python3.13-pillow-12.3.0",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/d6vmxlcx9rwr94xp34c2kr6h8m2yxd0a-python3.13-pillow-12.3.0-dist"
-            }
-          ],
-          "store_path": "/nix/store/9v4a2z6yag6rvx436w77ic404smiq6hc-python3.13-pillow-12.3.0"
-        },
-        "x86_64-linux": {
-          "outputs": [
-            {
-              "name": "out",
-              "path": "/nix/store/rqzl473hpwvcj9a8a02z1n611ljhhajz-python3.13-pillow-12.3.0",
-              "default": true
-            },
-            {
-              "name": "dist",
-              "path": "/nix/store/6sxvhl06f9a5vmhri5j3x8zjqd55xm9b-python3.13-pillow-12.3.0-dist"
-            }
-          ],
-          "store_path": "/nix/store/rqzl473hpwvcj9a8a02z1n611ljhhajz-python3.13-pillow-12.3.0"
-        }
-      }
     }
   }
 }
