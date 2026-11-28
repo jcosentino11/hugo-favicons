@@ -3,7 +3,7 @@
 Auto-generate favicons from an image
 
 *  `16x16` and `32x32` browser tab icons
-* `180x180` apple-touch-icon (square, opaque)
+* `180x180` apple-touch-icon
 * `192x192` and `512x512` Android icons, linked from a web manifest
 
 <br>
@@ -34,7 +34,7 @@ No extra setup needed
 
 ### hugo-PaperMod
 
-`layouts/partials/extend_head.html`
+`layouts/_partials/extend_head.html`
 ```
 {{ partial "favicons.html" . }}
 ```
@@ -52,6 +52,14 @@ No extra setup needed
 ```
 {{ partial "favicons.html" . }}
 ```
+
+## Development
+
+```sh
+devbox run just test
+```
+
+Builds every example site and checks the generated icons.
 
 ## License
 
