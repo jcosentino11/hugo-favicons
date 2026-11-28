@@ -53,14 +53,6 @@ No extra setup needed
 {{ partial "favicons.html" . }}
 ```
 
-## Development
-
-```sh
-devbox run just test
-```
-
-Builds every example site and checks the generated icons.
-
 ## License
 
 MIT
