@@ -6,3 +6,4 @@ examples/*/resources/
 examples/*/public/
 examples/*/.hugo_build.lock
 examples/*/assets/jsconfig.json
+.vscode/settings.json
