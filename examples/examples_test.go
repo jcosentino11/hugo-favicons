@@ -1,6 +1,8 @@
 package examples
 
 import (
+	"encoding/json"
+	"fmt"
 	"image"
 	"image/color"
 	"image/png"
@@ -28,6 +30,7 @@ func TestExampleSites(t *testing.T) {
 			for _, icon := range icons {
 				checkIcon(t, icon)
 			}
+			checkManifest(t, out)
 		})
 	}
 }
@@ -66,6 +69,38 @@ func checkIcon(t *testing.T, path string) {
 	}
 	if maskedSizes[bounds.Dx()] && corner.A != 0 {
 		t.Errorf("%s: %dpx icon not masked, corner alpha %d", path, bounds.Dx(), corner.A)
+	}
+}
+
+type manifest struct {
+	Icons []struct {
+		Src   string `json:"src"`
+		Sizes string `json:"sizes"`
+	} `json:"icons"`
+}
+
+func checkManifest(t *testing.T, out string) {
+	t.Helper()
+	data, err := os.ReadFile(filepath.Join(out, "favicons.webmanifest"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var m manifest
+	if err := json.Unmarshal(data, &m); err != nil {
+		t.Fatalf("invalid manifest: %v", err)
+	}
+	want := map[string]bool{"192x192": false, "512x512": false}
+	for _, icon := range m.Icons {
+		want[icon.Sizes] = true
+		img := decodePNG(t, filepath.Join(out, filepath.FromSlash(icon.Src)))
+		if got := fmt.Sprintf("%dx%d", img.Bounds().Dx(), img.Bounds().Dy()); got != icon.Sizes {
+			t.Errorf("manifest icon %s is %s, want %s", icon.Src, got, icon.Sizes)
+		}
+	}
+	for size, found := range want {
+		if !found {
+			t.Errorf("manifest missing %s icon", size)
+		}
 	}
 }
 

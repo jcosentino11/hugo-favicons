@@ -30,5 +30,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="{{ $favicon16.RelPermalink }}">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ $favicon32.RelPermalink }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ $touch.RelPermalink }}">
+    {{ if ne $cfg.manifest false }}
+      {{ $icons := slice }}
+      {{ range slice 192 512 }}
+        {{ $size := printf "%dx%d" . . }}
+        {{ $icon := $square.Resize $size }}
+        {{ $icons = $icons | append (dict "src" $icon.RelPermalink "sizes" $size "type" "image/png") }}
+      {{ end }}
+      {{ $manifest := resources.FromString "favicons.webmanifest" (dict "name" $site.Title "icons" $icons | jsonify) }}
+<link rel="manifest" href="{{ $manifest.RelPermalink }}">
+    {{ end }}
   {{ end }}
 {{ end }}
