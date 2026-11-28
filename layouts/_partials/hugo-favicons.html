@@ -1,0 +1,29 @@
+{{- with site.Params.favicons.image -}}
+  {{- $src := resources.Get . -}}
+  {{- if not $src -}}
+    {{- errorf "hugo-favicons: image %q not found in assets/" . -}}
+  {{- end -}}
+
+  {{- $shape := site.Params.favicons.shape | default "circle" -}}
+  {{- if not (in (slice "circle" "square") $shape) -}}
+    {{- errorf "hugo-favicons: shape must be \"circle\" or \"square\", got %q" $shape -}}
+  {{- end -}}
+
+  {{- $side := math.Min $src.Width $src.Height | int -}}
+  {{- $square := $src.Fill (printf "%dx%d Smart q95 png" $side $side) -}}
+  {{- $tab := $square -}}
+  {{- if eq $shape "circle" -}}
+    {{- $mask := (resources.Get "images/circle-mask.png").Resize (printf "%dx%d" $side $side) -}}
+    {{- $tab = $square.Filter (images.Mask $mask) -}}
+  {{- end -}}
+
+  {{- $icons := slice -}}
+  {{- range slice "192x192" "512x512" -}}
+    {{- $icons = $icons | append (dict "src" ($square.Resize .).RelPermalink "sizes" . "type" "image/png") -}}
+  {{- end -}}
+  {{- $manifest := dict "name" site.Title "icons" $icons | jsonify | resources.FromString "favicons.webmanifest" }}
+<link rel="icon" type="image/png" sizes="16x16" href="{{ ($tab.Resize "16x16").RelPermalink }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ ($tab.Resize "32x32").RelPermalink }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ ($square.Resize "180x180").RelPermalink }}">
+<link rel="manifest" href="{{ $manifest.RelPermalink }}">
+{{- end -}}
