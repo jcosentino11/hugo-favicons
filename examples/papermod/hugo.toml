@@ -10,5 +10,3 @@ title = "papermod example"
 [params]
   [params.favicons]
     image = "images/test-photo.jpg"
-    zoom = 0.5
-    boost = true

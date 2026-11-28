@@ -15,12 +15,18 @@ import (
 const minBytes = 300
 
 var (
-	sites       = []string{"papermod", "blowfish", "coder", "stack", "congo"}
-	maskedSizes = map[int]bool{16: true, 32: true}
+	shapes = map[string]string{
+		"papermod": "circle",
+		"blowfish": "circle",
+		"coder":    "circle",
+		"stack":    "square",
+		"congo":    "circle",
+	}
+	tabSizes = map[int]bool{16: true, 32: true}
 )
 
 func TestExampleSites(t *testing.T) {
-	for _, site := range sites {
+	for site, shape := range shapes {
 		t.Run(site, func(t *testing.T) {
 			out := buildSite(t, site)
 			icons, _ := filepath.Glob(filepath.Join(out, "images", "*.png"))
@@ -28,7 +34,7 @@ func TestExampleSites(t *testing.T) {
 				t.Fatalf("no icons generated in %s", out)
 			}
 			for _, icon := range icons {
-				checkIcon(t, icon)
+				checkIcon(t, icon, shape)
 			}
 			checkManifest(t, out)
 		})
@@ -49,7 +55,7 @@ func buildSite(t *testing.T, site string) string {
 	return out
 }
 
-func checkIcon(t *testing.T, path string) {
+func checkIcon(t *testing.T, path, shape string) {
 	t.Helper()
 	info, err := os.Stat(path)
 	if err != nil {
@@ -67,8 +73,12 @@ func checkIcon(t *testing.T, path string) {
 	if corner == center {
 		t.Errorf("%s: flat image, corner and center are both %v", path, corner)
 	}
-	if maskedSizes[bounds.Dx()] && corner.A != 0 {
+	masked := shape == "circle" && tabSizes[bounds.Dx()]
+	if masked && corner.A != 0 {
 		t.Errorf("%s: %dpx icon not masked, corner alpha %d", path, bounds.Dx(), corner.A)
+	}
+	if shape == "square" && corner.A != 255 {
+		t.Errorf("%s: %dpx icon has transparent corner, alpha %d", path, bounds.Dx(), corner.A)
 	}
 }
 
